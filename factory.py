@@ -20,7 +20,7 @@ def thread_cam1(q):
 
     # TODO: Load and initialize OpenVINO
 
-    # TODO: HW2 Open video clip resources/conveyor.mp4 instead of camera device.
+    # TODO: Open video clip resources/conveyor.mp4 instead of camera device.
 
     while not FORCE_STOP:
         sleep(0.03)
@@ -28,7 +28,7 @@ def thread_cam1(q):
         if frame is None:
             break
 
-        # TODO: HW2 Enqueue "VIDEO:Cam1 live", frame info
+        # TODO: Enqueue "VIDEO:Cam1 live", frame info
 
         # TODO: Motion detect
 
@@ -58,7 +58,7 @@ def thread_cam2(q):
 
     # TODO: ColorDetector
 
-    # TODO: HW2 Open "resources/conveyor.mp4" video clip
+    # TODO: Open "resources/conveyor.mp4" video clip
 
     while not FORCE_STOP:
         sleep(0.03)
@@ -66,7 +66,7 @@ def thread_cam2(q):
         if frame is None:
             break
 
-        # TODO: HW2 Enqueue "VIDEO:Cam2 live", frame info
+        # TODO: Enqueue "VIDEO:Cam2 live", frame info
 
         # TODO: Detect motion
 
@@ -99,19 +99,19 @@ def main():
     parser.add_argument("-d", "--device", default=None, type=str, help="Arduino port")
     args = parser.parse_args()
 
-    # TODO: HW2 Create a Queue
+    # TODO: Create a Queue
 
-    # TODO: HW2 Create thread_cam1 and thread_cam2 threads and start them.
+    # TODO: Create thread_cam1 and thread_cam2 threads and start them.
 
     with FactoryController(args.device) as ctrl:
         while not FORCE_STOP:
             if cv2.waitKey(10) & 0xFF == ord("q"):
                 break
 
-            # TODO: HW2 get an item from the queue. You might need to properly handle exceptions.
+            # TODO: get an item from the queue. You might need to properly handle exceptions.
             # de-queue name and data
 
-            # TODO: HW2 show videos with titles of 'Cam1 live' and 'Cam2 live' respectively.
+            # TODO: show videos with titles of 'Cam1 live' and 'Cam2 live' respectively.
 
             # TODO: Control actuator, name == 'PUSH'
 
