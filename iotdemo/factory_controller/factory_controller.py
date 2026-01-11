@@ -54,13 +54,15 @@ class FactoryController:
             try:
                 self.__device = PyFt232(self.port, debug=debug)
                 self.__device_name = "ft232"
-            except Exception:
+            except Exception as e:
+                self.logger.error(f"Failed to set ft232 - {e}")
                 self.__device = None
         else:
             try:
                 self.__device = PyDuino(self.port, debug=debug)
                 self.__device_name = "arduino"
-            except Exception:
+            except Exception as e:
+                self.logger.error(f"Failed to set arduino - {e}")
                 self.__device = None
 
             # Arduino beacon indicator
