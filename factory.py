@@ -8,9 +8,9 @@ from time import sleep
 
 import cv2
 import numpy as np
-from openvino.inference_engine import IECore
+from openvino import Core
+from iotdemo import FactoryController, MotionDetector, ColorDetector
 
-from iotdemo import FactoryController
 
 FORCE_STOP = False
 
